@@ -1,9 +1,8 @@
 package config;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.io.IOException;
+import java.sql.*;
+import java.util.Properties;
 
 public class DatabaseConnection {
     //pour la connexion à la db
@@ -15,11 +14,23 @@ public class DatabaseConnection {
     //pour le résultat des requêtes de type insert into, updates, delete etc.
     private int ok;
 
-    private void connect() {
+    public void connect() {
         try {
-
-        }catch (SQLException e){
+            Properties pro = new Properties();
+            pro.load(
+                    getClass().getClassLoader().getResourceAsStream("db.properties")
+            );
+            Class.forName("org.postgresql.Driver");
+            cnx = DriverManager.getConnection(
+                    pro.getProperty("db.url"),
+                    pro.getProperty("db.user"),
+                    pro.getProperty("db.password")
+            );
+            IO.println("Connect to database successfully");
+        }catch (ClassNotFoundException | SQLException e){
             e.printStackTrace();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
 }
