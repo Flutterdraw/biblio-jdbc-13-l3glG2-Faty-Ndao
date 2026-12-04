@@ -1,4 +1,4 @@
-package model;
+package sn.isi.biblio.model;
 
 public class Book {
     private int id;

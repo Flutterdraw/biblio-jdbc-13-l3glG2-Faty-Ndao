@@ -1,29 +1,28 @@
-package service;
+package sn.isi.biblio.dao;
 
-import dao.CategoryDAO;
-import model.Category;
+import sn.isi.biblio.model.Author;
 
 import java.util.List;
 import java.util.Optional;
 
-public class CategoryService implements CategoryDAO<Category, Integer> {
+public class AuthorDaoImp implements AuthorDao<Author, Integer> {
     @Override
-    public Category save(Category entity) {
+    public Author save(Author entity) {
         return null;
     }
 
     @Override
-    public Optional<Category> findById(Integer integer) {
+    public Optional<Author> findById(Integer integer) {
         return Optional.empty();
     }
 
     @Override
-    public List<Category> findAll() {
+    public List<Author> findAll() {
         return List.of();
     }
 
     @Override
-    public boolean update(Category entity) {
+    public boolean update(Author entity) {
         return false;
     }
 

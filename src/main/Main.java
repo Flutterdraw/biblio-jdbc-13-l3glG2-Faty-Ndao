@@ -1,4 +1,4 @@
-import config.DatabaseConnection;
+import sn.isi.biblio.config.DatabaseConnection;
 
 public class Main {
     public static void main(String[] args) {

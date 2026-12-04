@@ -1,29 +1,28 @@
-package service;
+package sn.isi.biblio.dao;
 
-import dao.LoanDAO;
-import model.Loan;
+import sn.isi.biblio.model.Book;
 
 import java.util.List;
 import java.util.Optional;
 
-public class LoanService implements LoanDAO<Loan, Integer> {
+public class BookDaoImp implements BookDao<Book, Integer> {
     @Override
-    public Loan save(Loan entity) {
+    public Book save(Book entity) {
         return null;
     }
 
     @Override
-    public Optional<Loan> findById(Integer integer) {
+    public Optional<Book> findById(Integer integer) {
         return Optional.empty();
     }
 
     @Override
-    public List<Loan> findAll() {
+    public List<Book> findAll() {
         return List.of();
     }
 
     @Override
-    public boolean update(Loan entity) {
+    public boolean update(Book entity) {
         return false;
     }
 

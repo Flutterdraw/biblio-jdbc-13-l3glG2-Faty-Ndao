@@ -1,14 +1,13 @@
-package service;
+package sn.isi.biblio.dao;
 
-import config.DatabaseConnection;
-import dao.StudentDAO;
-import model.Student;
+import sn.isi.biblio.config.DatabaseConnection;
+import sn.isi.biblio.model.Student;
 
 import java.sql.ResultSet;
 import java.util.List;
 import java.util.Optional;
 
-public class StudentService implements StudentDAO <Student, Integer> {
+public class StudentDaoImp implements StudentDao<Student, Integer> {
     private DatabaseConnection db = new DatabaseConnection();
     private ResultSet rs;
     private int ok;

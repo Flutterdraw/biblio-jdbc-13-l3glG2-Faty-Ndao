@@ -1,4 +1,4 @@
-package exception;
+package sn.isi.biblio.exception;
 
 public class CategoryException extends RuntimeException {
     public CategoryException(String message) {

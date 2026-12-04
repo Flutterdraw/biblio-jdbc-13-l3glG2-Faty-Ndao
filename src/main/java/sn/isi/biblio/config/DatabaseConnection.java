@@ -1,4 +1,4 @@
-package config;
+package sn.isi.biblio.config;
 
 import java.io.IOException;
 import java.sql.*;
