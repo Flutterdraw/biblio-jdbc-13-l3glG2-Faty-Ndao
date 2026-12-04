@@ -14,7 +14,7 @@ public class DatabaseConnection {
     //pour le résultat des requêtes de type insert into, updates, delete etc.
     private int ok;
 
-    public void connect() {
+    private void connect() {
         try {
             Properties pro = new Properties();
             pro.load(
@@ -32,5 +32,28 @@ public class DatabaseConnection {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public void initPrepar(String sql) {
+        connect();
+        try {
+            pstm = cnx.prepareStatement(sql);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public PreparedStatement getPstm() {
+        return  pstm;
+    }
+
+    public int ExecuteUpdate() {
+        connect();
+        try {
+            return pstm.executeQuery();
+        }  catch (SQLException e) {
+            e.printStackTrace();
+        }
+
     }
 }
